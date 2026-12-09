@@ -6,7 +6,6 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    # npm trusted publishing (OIDC), as plattar-ar-adapter: the publish token alone stopped working (2.7.3 got E404)
     permissions:
       id-token: write
       contents: read
@@ -16,7 +15,7 @@ jobs:
         run: echo "RELEASE_VERSION=${GITHUB_REF#refs/*/}" >> $GITHUB_ENV
       - name: print version number
         run: echo ${{ env.RELEASE_VERSION }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
       - name: configure git
@@ -36,6 +35,6 @@ jobs:
       - uses: JS-DevTools/npm-publish@v4
         with:
           package: ./plattar-web/package.json
-          token: ${{ secrets.NPM_PUBLISH_KEY }}
+          token: ${{ secrets.NPM_READONLY_KEY }}
           access: 'public'
           strategy: all
